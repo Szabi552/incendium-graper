@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "incendium_finder",
+  "version": "${version}",
+  "name": "Incendium Structure Finder",
+  "description": "Kliensoldali HUD-iránytű és fal-áttetsző (glow) kiemelés az Incendium mod struktúráinak megtalálásához. Csak singleplayer/host világon működik pontosan (a vanilla /locate algoritmusát használja).",
+  "authors": ["You"],
+  "contact": {},
+  "license": "CC0-1.0",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.incendiumfinder.IncendiumFinderClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.9",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
