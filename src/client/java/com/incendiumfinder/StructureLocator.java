@@ -75,7 +75,12 @@ public class StructureLocator {
 		}
 
 		Registry<net.minecraft.world.gen.structure.Structure> structureRegistry =
-				client.world.getRegistryManager().getOrThrow(RegistryKeys.STRUCTURE);
+				client.world.getRegistryManager().get(RegistryKeys.STRUCTURE).orElse(null);
+
+		if (structureRegistry == null) {
+			lastResult = null;
+			return;
+		}
 
 		List<Identifier> matches = new ArrayList<>();
 		structureRegistry.getIds().forEach(id -> {
