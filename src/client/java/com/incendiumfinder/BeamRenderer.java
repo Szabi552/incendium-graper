@@ -1,4 +1,4 @@
-﻿package com.incendiumfinder;
+package com.incendiumfinder;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
