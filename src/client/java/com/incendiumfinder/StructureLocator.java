@@ -74,29 +74,28 @@ public class StructureLocator {
 			return;
 		}
 
-		Registry<net.minecraft.world.gen.structure.Structure> structureRegistry =
-				client.world.getRegistryManager().get(RegistryKeys.STRUCTURE).orElse(null);
+		try {
+			Registry<net.minecraft.world.gen.structure.Structure> structureRegistry =
+					client.world.getRegistryManager().get(RegistryKeys.STRUCTURE);
 
-		if (structureRegistry == null) {
-			lastResult = null;
-			return;
-		}
+			List<Identifier> matches = new ArrayList<>();
+			structureRegistry.getIds().forEach(id -> {
+				if (id.getNamespace().equals(targetNamespace)) {
+					matches.add(id);
+				}
+			});
 
-		List<Identifier> matches = new ArrayList<>();
-		structureRegistry.getIds().forEach(id -> {
-			if (id.getNamespace().equals(targetNamespace)) {
-				matches.add(id);
+			if (matches.isEmpty()) {
+				lastResult = null;
+				return;
 			}
-		});
 
-		if (matches.isEmpty()) {
+			bestThisPass = null;
+			queue.addAll(matches);
+			sendNext(client);
+		} catch (Exception e) {
 			lastResult = null;
-			return;
 		}
-
-		bestThisPass = null;
-		queue.addAll(matches);
-		sendNext(client);
 	}
 
 	public void tick(MinecraftClient client) {
