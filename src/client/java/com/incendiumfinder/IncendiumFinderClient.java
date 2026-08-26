@@ -2,7 +2,6 @@ package com.incendiumfinder;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
-import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.MinecraftClient;
 
@@ -36,12 +35,11 @@ public class IncendiumFinderClient implements ClientModInitializer {
 				return;
 			}
 			HudCompassRenderer.render(drawContext, client, locator.getLastResult());
-		});
-
-		WorldRenderEvents.AFTER_TRANSLUCENT.register(context -> {
+			
+			// Render beam in HUD context as alternative
 			StructureLocator.Result result = locator.getLastResult();
 			if (result != null) {
-				BeamRenderer.render(context, result.pos());
+				BeamRenderer.render(drawContext, result.pos());
 			}
 		});
 	}
