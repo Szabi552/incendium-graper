@@ -1,4 +1,4 @@
-package com.incendiumfinder;
+﻿package com.incendiumfinder;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
