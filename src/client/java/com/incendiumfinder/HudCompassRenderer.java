@@ -17,10 +17,10 @@ public final class HudCompassRenderer {
 		int screenWidth = client.getWindow().getScaledWidth();
 
 		if (result == null) {
-			context.drawTextWithShadow(
+			context.drawText(
 					client.textRenderer,
 					Text.literal("Incendium struktúra: nincs adat (singleplayer szükséges)"),
-					8, 8, 0xAAAAAA
+					8, 8, 0xAAAAAA, true
 			);
 			return;
 		}
@@ -54,6 +54,6 @@ public final class HudCompassRenderer {
 
 		String label = result.structureId() + "  (" + Math.round(distance) + " m)";
 		int textWidth = client.textRenderer.getWidth(label);
-		context.drawTextWithShadow(client.textRenderer, Text.literal(label), centerX - textWidth / 2, y + size + 4, 0xFFFF8800);
+		context.drawText(client.textRenderer, Text.literal(label), centerX - textWidth / 2, y + size + 4, 0xFFFF8800, true);
 	}
 }
